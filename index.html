@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Una página sencilla para compartir ideas y proyectos.">
+  <title>Ideas en marcha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Ideas en marcha, inicio">
+      <span class="brand-mark" aria-hidden="true">i.</span>
+      <span>ideas en marcha</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Abrir menú</span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+      <a href="#ideas">Ideas</a>
+      <a href="#sobre-mi">Sobre este sitio</a>
+      <a class="nav-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> UN ESPACIO PARA CREAR</p>
+        <h1>Las buenas ideas<br>merecen <span>hacerse.</span></h1>
+        <p class="hero-description">
+          Un lugar para explorar proyectos, compartir inspiración y convertir
+          aquello que imaginas en algo real.
+        </p>
+        <a class="button button-primary" href="#ideas">Explora las ideas <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">Un paso pequeño también cuenta.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+        <div class="art-card">
+          <span class="art-card-label">NOTA #01</span>
+          <span class="art-card-title">Empieza<br>por curiosidad.</span>
+          <span class="art-card-arrow">↗</span>
+        </div>
+        <span class="art-sparkle sparkle-one">✳</span>
+        <span class="art-sparkle sparkle-two">✦</span>
+        <span class="art-caption">IMAGINA · PRUEBA · REPITE</span>
+      </div>
+    </section>
+
+    <section class="ideas-section" id="ideas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">POR DÓNDE EMPEZAR</p>
+          <h2>Un poco de inspiración.</h2>
+        </div>
+        <p class="section-intro">No hace falta tenerlo todo resuelto.<br>Solo encontrar el primer hilo.</p>
+      </div>
+      <div class="idea-grid">
+        <article class="idea-card card-peach">
+          <span class="card-number">01 / OBSERVA</span>
+          <span class="card-icon" aria-hidden="true">◉</span>
+          <h3>Encuentra lo que te mueve</h3>
+          <p>Presta atención a las preguntas que siempre vuelven a tu cabeza.</p>
+          <a href="#sobre-mi" aria-label="Leer más sobre encontrar inspiración">Leer más <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="idea-card card-lilac">
+          <span class="card-number">02 / EXPLORA</span>
+          <span class="card-icon" aria-hidden="true">✳</span>
+          <h3>Prueba sin miedo</h3>
+          <p>Las mejores respuestas a veces aparecen mientras experimentas.</p>
+          <a href="#sobre-mi" aria-label="Leer más sobre experimentar">Leer más <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="idea-card card-mint">
+          <span class="card-number">03 / COMPARTE</span>
+          <span class="card-icon" aria-hidden="true">↗</span>
+          <h3>Hazlo crecer en compañía</h3>
+          <p>Una idea compartida puede abrir caminos que no imaginabas.</p>
+          <a href="#contacto" aria-label="Leer más sobre compartir ideas">Leer más <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre-mi">
+      <span class="about-mark" aria-hidden="true">“</span>
+      <div>
+        <p class="eyebrow">UNA IDEA SENCILLA</p>
+        <h2>Crear no es esperar<br>el momento perfecto.</h2>
+        <p>Es empezar con lo que tienes, aprender por el camino y disfrutar lo que descubres.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <a class="brand footer-brand" href="#inicio">
+      <span class="brand-mark" aria-hidden="true">i.</span>
+      <span>ideas en marcha</span>
+    </a>
+    <p>Hecho con curiosidad. <span id="current-year"></span></p>
+    <a class="back-to-top" href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <aside class="clock-widget" aria-label="Reloj con hora local">
+    <svg class="analog-clock-face" id="analog-clock" viewBox="0 0 120 120" role="img" aria-label="Reloj analógico">
+      <circle class="clock-ring" cx="60" cy="60" r="57"></circle>
+      <g class="clock-marks">
+        <line x1="60" y1="8" x2="60" y2="15"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(30 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(60 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(90 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(120 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(150 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(180 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(210 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(240 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(270 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(300 60 60)"></line>
+        <line x1="60" y1="8" x2="60" y2="15" transform="rotate(330 60 60)"></line>
+      </g>
+      <text class="clock-number" x="60" y="26" text-anchor="middle">12</text>
+      <text class="clock-number" x="94" y="63" text-anchor="middle">3</text>
+      <text class="clock-number" x="60" y="103" text-anchor="middle">6</text>
+      <text class="clock-number" x="26" y="63" text-anchor="middle">9</text>
+      <line class="clock-hand clock-hand-hour" id="hour-hand" x1="60" y1="63" x2="60" y2="38"></line>
+      <line class="clock-hand clock-hand-minute" id="minute-hand" x1="60" y1="63" x2="60" y2="23"></line>
+      <line class="clock-hand clock-hand-second" id="second-hand" x1="60" y1="67" x2="60" y2="17"></line>
+      <circle class="clock-pivot" cx="60" cy="60" r="3.5"></circle>
+    </svg>
+    <span class="clock-label">HORA LOCAL</span>
+  </aside>
+</body>
+</html>
