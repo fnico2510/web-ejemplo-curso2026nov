@@ -1,5 +1,6 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
+const themeToggle = document.querySelector("#theme-toggle");
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
@@ -14,6 +15,17 @@ siteNav.addEventListener("click", (event) => {
     menuToggle.querySelector(".sr-only").textContent = "Abrir menú";
     siteNav.classList.remove("is-open");
   }
+});
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme !== "dark";
+  const nextTheme = isDark ? "dark" : "light";
+  const nextLabel = isDark ? "Claro" : "Oscuro";
+  document.documentElement.dataset.theme = nextTheme;
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", `Cambiar a tema ${nextLabel.toLowerCase()}`);
+  themeToggle.querySelector(".theme-toggle-icon").textContent = isDark ? "☀" : "☾";
+  themeToggle.querySelector(".theme-toggle-label").textContent = nextLabel;
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
