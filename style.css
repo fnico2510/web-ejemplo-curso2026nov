@@ -521,29 +521,98 @@ h2 {
 }
 
 .site-footer {
-  min-height: 82px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10px;
+  position: relative;
+  min-height: 150px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  padding: 28px 34px;
+  border: 1px solid var(--header-border);
+  border-radius: 10px;
+  background: var(--header-bg);
+  color: var(--header-muted);
+  isolation: isolate;
+}
+
+.site-footer::after {
+  position: absolute;
+  z-index: -1;
+  right: -54px;
+  bottom: -108px;
+  width: 290px;
+  height: 230px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.025), 0 0 0 48px rgba(255, 255, 255, 0.02);
+  content: "";
+  pointer-events: none;
+}
+
+.footer-identity,
+.footer-meta {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-identity {
+  display: grid;
+  gap: 12px;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 11px;
 }
 
 .footer-brand {
-  color: var(--ink);
-  font-size: 13px;
+  color: var(--header-ink);
+  font-size: 16px;
 }
 
 .footer-brand .brand-mark {
-  width: 25px;
-  height: 25px;
-  font-size: 15px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
 }
 
-.site-footer p {
+.footer-note {
+  margin: 0;
+  color: var(--header-muted);
+  font-size: 11px;
+}
+
+.footer-meta p {
   margin: 0;
 }
 
+.footer-meta p span {
+  color: var(--orange);
+}
+
 .back-to-top {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--header-border);
+  border-radius: 5px;
+  color: var(--header-ink);
   font-weight: 600;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.back-to-top:hover {
+  border-color: var(--orange);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--orange);
+}
+
+.back-to-top:focus-visible,
+.footer-brand:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
 }
 
 .clock-widget {
@@ -745,10 +814,17 @@ h2 {
   }
 
   .site-footer {
-    min-height: 100px;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px 0;
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+  }
+
+  .footer-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
   }
 
   .clock-widget {
@@ -796,9 +872,17 @@ h2 {
     width: 170px;
   }
 
-  .site-footer p {
-    order: 1;
-    width: 100%;
+  .site-footer {
+    gap: 20px;
+    padding: 22px 18px;
+  }
+
+  .footer-meta {
+    gap: 12px;
+  }
+
+  .footer-note {
+    max-width: 240px;
   }
 }
 

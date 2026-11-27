@@ -33,6 +33,7 @@ El encabezado ofrece acceso a:
 - **Sobre este sitio:** sección con el mensaje principal.
 - **Hablemos:** enlace al pie de página.
 - **Volver arriba:** retorno a la sección inicial.
+- El pie de página presenta la identidad del sitio, un mensaje breve, el año actual y un enlace de regreso al inicio.
 
 En tamaños menores a 760 px, la navegación se transforma en un menú desplegable controlado por un botón.
 
@@ -85,7 +86,7 @@ Define la estructura semántica de la aplicación:
 - `header` y `nav` para navegación.
 - `main` para el contenido principal.
 - `section` para las áreas "Inicio", "Ideas" y "Sobre este sitio".
-- `footer` para información final y navegación secundaria.
+- `footer` para la identidad del sitio, el año y la navegación secundaria.
 - `aside` para el reloj local.
 - SVG para la representación del reloj.
 
@@ -104,6 +105,7 @@ html[data-theme="dark"]
 Características principales:
 
 - Diseño adaptable con CSS Grid y Flexbox.
+- Pie de página destacado con contraste basado en las variables del tema activo y una disposición apilada en móvil.
 - Contenido limitado a un ancho máximo de 1120 px.
 - Animaciones suaves en enlaces y botones.
 - Punto de ruptura principal en 760 px.
@@ -155,6 +157,7 @@ Después, acceder a `http://localhost:8000`.
 | Reloj | Observar las agujas | Las posiciones representan la hora actual |
 | Año actual | Revisar el pie | Se muestra el año del sistema |
 | Volver arriba | Pulsar "Volver arriba" | La vista retorna al inicio |
+| Pie de página | Cambiar entre temas y reducir el ancho | Mantiene contraste y se reorganiza sin desbordarse |
 | Redimensionado | Abrir con ancho menor a 760 px | Aparece el menú móvil y las tarjetas pasan a una columna |
 
 ## 9. Consideraciones de calidad
